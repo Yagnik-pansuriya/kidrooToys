@@ -86,7 +86,7 @@ Rules:
 Body:
 
 ```
-Hi {{1}}, thank you for your order at Kidroo! 🎉
+Hi {{1}}, thank you for your order at Kidroo.
 
 Order ID: {{2}}
 Total: {{3}}
