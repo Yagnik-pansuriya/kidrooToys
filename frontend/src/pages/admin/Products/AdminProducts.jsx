@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 import { FiPlus } from 'react-icons/fi';
 import Loader from '../../../components/Loader/Loader';
 import ExportCsvButton from '../../../components/ExportCsvButton/ExportCsvButton';
+import CatalogCsvTools from '../../../components/CatalogCsvTools/CatalogCsvTools';
 import { useToast } from '../../../context/ToastContext';
 import { downloadCsv, csvDate, fileStamp, rangeSuffix } from '../../../utils/csv';
 
@@ -12,6 +13,9 @@ import {
   useMoveProductPositionMutation,
   useToggleProductStatusMutation,
   useLazyExportProductsQuery,
+  useLazyGetProductCatalogQuery,
+  useImportProductCatalogMutation,
+  useDeleteAllProductsMutation,
 } from '../../../store/ActionApi/productApi';
 import { useGetCategoriesQuery } from '../../../store/ActionApi/categoryApi';
 import { useGetSkillsQuery } from '../../../store/ActionApi/skillApi';
@@ -127,6 +131,9 @@ const AdminProducts = () => {
   // ── CSV export (all products; units sold / revenue for the chosen range) ──
   const { showSuccess, showError } = useToast();
   const [fetchProductsExport] = useLazyExportProductsQuery();
+  const [fetchProductCatalog] = useLazyGetProductCatalogQuery();
+  const [importProductCatalog] = useImportProductCatalogMutation();
+  const [deleteAllProducts] = useDeleteAllProductsMutation();
   const handleExport = async ({ from, to }) => {
     try {
       const res = await fetchProductsExport({ from, to }).unwrap();
@@ -220,6 +227,12 @@ const AdminProducts = () => {
         <h1>Products</h1>
         <div className="admin-products__header-actions">
           <ExportCsvButton withRange rangeTitle="Sales date range for units sold / revenue (leave empty for all time)" onExport={handleExport} />
+          <CatalogCsvTools
+            entity="products"
+            fetchCatalog={fetchProductCatalog}
+            importCatalog={importProductCatalog}
+            deleteAll={deleteAllProducts}
+          />
           <button className="admin-btn admin-btn--primary" onClick={openAdd}>
             <FiPlus aria-hidden="true" /> Add Product
           </button>

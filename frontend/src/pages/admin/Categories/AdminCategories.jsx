@@ -9,6 +9,9 @@ import {
   useReorderCategoriesMutation,
   useMoveCategoryPositionMutation,
   useToggleCategoryStatusMutation,
+  useLazyGetCategoryCatalogQuery,
+  useImportCategoryCatalogMutation,
+  useDeleteAllCategoriesMutation,
 } from '../../../store/ActionApi/categoryApi';
 import { useToast } from '../../../context/ToastContext';
 
@@ -16,6 +19,7 @@ import { useToast } from '../../../context/ToastContext';
 import CategoryTable from './components/CategoryTable';
 import CategoryFormModal from './components/CategoryFormModal';
 import ConfirmDeleteModal from '../../../components/ConfirmModal/ConfirmDeleteModal';
+import CatalogCsvTools from '../../../components/CatalogCsvTools/CatalogCsvTools';
 import './AdminCategories.scss';
 
 // Simple debounce hook
@@ -34,6 +38,9 @@ const AdminCategories = () => {
   const [catToDelete, setCatToDelete] = useState(null);
   const [apiError, setApiError] = useState('');
   const { showSuccess, showError } = useToast();
+  const [fetchCategoryCatalog] = useLazyGetCategoryCatalogQuery();
+  const [importCategoryCatalog] = useImportCategoryCatalogMutation();
+  const [deleteAllCategories] = useDeleteAllCategoriesMutation();
 
   // Search
   const [searchInput, setSearchInput] = useState('');
@@ -152,9 +159,17 @@ const AdminCategories = () => {
       {/* Header */}
       <div className="admin-products__header">
         <h1>Categories</h1>
-        <button className="admin-btn admin-btn--primary" onClick={openAdd}>
-          <FiPlus /> Add Category
-        </button>
+        <div className="admin-products__header-actions">
+          <CatalogCsvTools
+            entity="categories"
+            fetchCatalog={fetchCategoryCatalog}
+            importCatalog={importCategoryCatalog}
+            deleteAll={deleteAllCategories}
+          />
+          <button className="admin-btn admin-btn--primary" onClick={openAdd}>
+            <FiPlus /> Add Category
+          </button>
+        </div>
       </div>
 
       {/* Search Bar */}

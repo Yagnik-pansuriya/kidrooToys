@@ -80,6 +80,30 @@ export const categoryApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['Categories'],
     }),
+
+    // Full category list for the CSV round trip (admin)
+    getCategoryCatalog: builder.query({
+      query: () => `${API_ENDPOINTS.CATEGORIES}/catalog`,
+      keepUnusedDataFor: 0,
+    }),
+
+    importCategoryCatalog: builder.mutation({
+      query: ({ rows, dryRun }) => ({
+        url: `${API_ENDPOINTS.CATEGORIES}/catalog/import`,
+        method: 'POST',
+        body: { rows, dryRun },
+      }),
+      invalidatesTags: (result) => (result?.data?.applied ? ['Categories', 'Products'] : []),
+    }),
+
+    deleteAllCategories: builder.mutation({
+      query: () => ({
+        url: `${API_ENDPOINTS.CATEGORIES}/catalog`,
+        method: 'DELETE',
+        body: { confirm: 'DELETE ALL CATEGORIES' },
+      }),
+      invalidatesTags: ['Categories', 'Products'],
+    }),
   }),
 });
 
@@ -92,4 +116,7 @@ export const {
   useReorderCategoriesMutation,
   useMoveCategoryPositionMutation,
   useToggleCategoryStatusMutation,
+  useLazyGetCategoryCatalogQuery,
+  useImportCategoryCatalogMutation,
+  useDeleteAllCategoriesMutation,
 } = categoryApi;

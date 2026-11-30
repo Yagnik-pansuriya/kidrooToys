@@ -132,6 +132,32 @@ export const productApi = baseApi.injectEndpoints({
       keepUnusedDataFor: 0,
     }),
 
+
+    // Full catalogue for the CSV round trip (admin) — every editable field, keyed by column
+    getProductCatalog: builder.query({
+      query: () => `${API_ENDPOINTS.PRODUCTS}/catalog`,
+      keepUnusedDataFor: 0,
+    }),
+
+    // POST rows parsed from the CSV; dryRun only checks and returns the summary
+    importProductCatalog: builder.mutation({
+      query: ({ rows, dryRun }) => ({
+        url: `${API_ENDPOINTS.PRODUCTS}/catalog/import`,
+        method: 'POST',
+        body: { rows, dryRun },
+      }),
+      invalidatesTags: (result) => (result?.data?.applied ? ['Products'] : []),
+    }),
+
+    deleteAllProducts: builder.mutation({
+      query: () => ({
+        url: `${API_ENDPOINTS.PRODUCTS}/catalog`,
+        method: 'DELETE',
+        body: { confirm: 'DELETE ALL PRODUCTS' },
+      }),
+      invalidatesTags: ['Products'],
+    }),
+
   }),
 });
 
@@ -147,4 +173,7 @@ export const {
   useMoveProductPositionMutation,
   useToggleProductStatusMutation,
   useLazyExportProductsQuery,
+  useLazyGetProductCatalogQuery,
+  useImportProductCatalogMutation,
+  useDeleteAllProductsMutation,
 } = productApi;
