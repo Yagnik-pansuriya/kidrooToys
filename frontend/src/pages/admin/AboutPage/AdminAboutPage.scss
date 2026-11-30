@@ -1,0 +1,225 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.about-admin {
+  min-width: 0;
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $space-md;
+    margin-bottom: $space-lg;
+
+    > div { min-width: 0; }
+  }
+
+  &__subtitle { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--a-muted); }
+
+  &__header-actions { display: flex; flex-wrap: wrap; gap: $space-xs; }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-md;
+
+    @media (min-width: 1100px) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: $space-lg; }
+  }
+
+  // ── Cards ─────────────────────────────────────
+  &__card {
+    min-width: 0;
+    padding: 1.25rem;
+    background: var(--a-surface);
+    border: 1px solid var(--a-border);
+    border-radius: var(--a-radius-lg);
+    box-shadow: var(--a-shadow-xs);
+
+    @include md { padding: 1.5rem; }
+
+    &--full { @media (min-width: 1100px) { grid-column: 1 / -1; } }
+
+    .admin-field { margin-bottom: 1rem; }
+    .admin-form-grid .admin-field { margin-bottom: 0; }
+    .admin-form-grid { margin-bottom: 1rem; }
+  }
+
+  &__card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--a-text);
+
+    svg { color: var(--a-muted); flex-shrink: 0; }
+  }
+
+  &__card-desc { margin: 0 0 1.25rem; font-size: 0.8125rem; line-height: 1.5; color: var(--a-muted); }
+
+  &__count {
+    margin-left: auto;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--a-subtle);
+
+    &--over { color: var(--a-danger); }
+  }
+
+  &__img-preview {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    margin-bottom: $space-xs;
+
+    img { width: 120px; height: 90px; object-fit: cover; border-radius: var(--a-radius); border: 1px solid var(--a-border); }
+  }
+
+  &__link-btn {
+    display: block;
+    margin-top: 0.35rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--a-danger);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  // ── Google preview ────────────────────────────
+  &__serp {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--a-border);
+    border-radius: var(--a-radius);
+    background: var(--a-surface-2, #f9fafb);
+    font-family: arial, sans-serif;
+  }
+
+  &__serp-url { font-size: 0.75rem; color: #4d5156; }
+  &__serp-title { font-size: 1.1rem; color: #1a0dab; @include text-truncate(1); }
+  &__serp-desc { font-size: 0.8125rem; line-height: 1.5; color: #4d5156; @include text-truncate(2); }
+}
+
+// ── Repeatable lists ───────────────────────────
+.repeat-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+
+  &__empty { margin: 0; font-size: 0.8125rem; color: var(--a-muted); }
+
+  &__row {
+    display: flex;
+    gap: $space-sm;
+    padding: 0.75rem;
+    border: 1px solid var(--a-border);
+    border-radius: var(--a-radius);
+    background: var(--a-surface-2, #f9fafb);
+  }
+
+  &__fields {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+
+    .admin-field { margin-bottom: 0 !important; }
+  }
+
+  &__field {
+    flex: 1 1 160px;
+    min-width: 0;
+
+    &--xs { flex: 0 1 80px; }
+    &--sm { flex: 0 1 110px; }
+    &--full { flex-basis: 100%; }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    .admin-action-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  }
+
+  > .admin-btn { align-self: flex-start; }
+}
+
+// ── Owners ─────────────────────────────────────
+.owner-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $space-sm;
+}
+
+.owner-admin-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius);
+  background: var(--a-surface);
+
+  &--inactive { opacity: 0.6; }
+
+  &__photo {
+    @include flex-center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--a-accent-soft);
+    color: var(--a-accent);
+    font-weight: 700;
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+
+    &--lg { width: 88px; height: 88px; font-size: 1.5rem; }
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+
+    strong { font-size: 0.9rem; color: var(--a-text); @include text-truncate(1); }
+    span { font-size: 0.8rem; color: var(--a-muted); @include text-truncate(1); }
+    em { font-size: 0.75rem; font-style: normal; color: var(--a-warning); }
+  }
+}
+
+.owner-admin-add {
+  @include flex-center;
+  gap: 0.4rem;
+  min-height: 74px;
+  border: 1px dashed var(--a-border-strong);
+  border-radius: var(--a-radius);
+  background: transparent;
+  color: var(--a-muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+
+  &:hover { border-color: var(--a-accent); color: var(--a-accent); }
+}
+
+.owner-photo-field {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+
+  > div:last-child { min-width: 0; }
+}

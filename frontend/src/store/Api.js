@@ -17,6 +17,7 @@ export const API_ENDPOINTS = {
   VARIANTS: 'products',   
   SITE_SETTINGS: 'site-settings',
   BANNERS: 'banners',
+  ABOUT: 'about',
   SKILLS: 'skills',
   ORDERS: 'orders',
   CUSTOMER_ORDERS: 'customer/orders',
@@ -85,6 +86,6 @@ const baseQueryWithReauth = async (args, api, extraOptions) => {
 export const baseApi = createApi({
   reducerPath: 'api',
   baseQuery: baseQueryWithReauth,
-  tagTypes: ['Products', 'Categories', 'Offers', 'Coupons', 'Variants', 'SiteSettings', 'Users', 'Permissions', 'PermissionRoutes', 'Newsletter', 'Reviews', 'Banners', 'CustomerProfile', 'Wishlist', 'Skills', 'Orders', 'CustomerOrders', 'AdminCustomers', 'SmsCampaigns', 'CustomerCart', 'AdminCarts', 'WhatsAppOffer', 'WhatsAppCart'],
+  tagTypes: ['Products', 'Categories', 'Offers', 'Coupons', 'Variants', 'SiteSettings', 'Users', 'Permissions', 'PermissionRoutes', 'Newsletter', 'Reviews', 'Banners', 'AboutPage', 'AboutOwners', 'CustomerProfile', 'Wishlist', 'Skills', 'Orders', 'CustomerOrders', 'AdminCustomers', 'SmsCampaigns', 'CustomerCart', 'AdminCarts', 'WhatsAppOffer', 'WhatsAppCart'],
   endpoints: () => ({}),
 });

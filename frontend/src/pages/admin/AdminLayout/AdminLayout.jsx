@@ -14,7 +14,8 @@ import {
   MdViewCarousel,
   MdExtension,
   MdPersonSearch,
-  MdShoppingCart
+  MdShoppingCart,
+  MdInfoOutline
 } from 'react-icons/md';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout, setPermissions } from '../../../store/ReducerApi/authSlice';
@@ -37,6 +38,7 @@ const allNavItems = [
   { to: '/admin/reviews', icon: <MdRateReview />, label: 'Reviews', permRoute: '/reviews', section: 'Catalog' },
   { to: '/admin/offers', icon: <MdLocalOffer />, label: 'Offers & Coupons', permRoute: '/offers', section: 'Marketing' },
   { to: '/admin/banners', icon: <MdViewCarousel />, label: 'Banners', permRoute: '/banners', section: 'Marketing' },
+  { to: '/admin/about', icon: <MdInfoOutline />, label: 'About Page', permRoute: '/about', section: 'Marketing' },
   { to: '/admin/newsletter', icon: <MdEmail />, label: 'Newsletter', permRoute: '/newsletter', section: 'Marketing' },
   { to: '/admin/users', icon: <MdPeople />, label: 'Users', permRoute: '/users', adminOnly: true, section: 'System' },
   { to: '/admin/settings', icon: <MdSettings />, label: 'Settings', permRoute: '/site-settings', section: 'System' },

@@ -36,6 +36,7 @@ const AdminUsers = lazy(() => import('./pages/admin/Users/AdminUsers'));
 const AdminNewsletter = lazy(() => import('./pages/admin/Newsletter/AdminNewsletter'));
 const AdminReviews = lazy(() => import('./pages/admin/Reviews/AdminReviews'));
 const AdminBanners = lazy(() => import('./pages/admin/Banners/AdminBanners'));
+const AdminAboutPage = lazy(() => import('./pages/admin/AboutPage/AdminAboutPage'));
 const AdminSkills = lazy(() => import('./pages/admin/Skills/AdminSkills'));
 const AdminCustomers = lazy(() => import('./pages/admin/Customers/AdminCustomers'));
 const AdminCustomerDetail = lazy(() => import('./pages/admin/Customers/AdminCustomerDetail'));
@@ -123,6 +124,7 @@ function App() {
                   <Route path="newsletter" element={<PermissionRoute permRoute="/newsletter"><AdminNewsletter /></PermissionRoute>} />
                   <Route path="reviews" element={<PermissionRoute permRoute="/reviews"><AdminReviews /></PermissionRoute>} />
                   <Route path="banners" element={<PermissionRoute permRoute="/banners"><AdminBanners /></PermissionRoute>} />
+                  <Route path="about" element={<PermissionRoute permRoute="/about"><AdminAboutPage /></PermissionRoute>} />
                   <Route path="skills" element={<PermissionRoute permRoute="/skills"><AdminSkills /></PermissionRoute>} />
                   <Route path="settings" element={<PermissionRoute permRoute="/site-settings"><AdminSettings /></PermissionRoute>} />
                   <Route path="users" element={<PermissionRoute permRoute="/users" adminOnly><AdminUsers /></PermissionRoute>} />
