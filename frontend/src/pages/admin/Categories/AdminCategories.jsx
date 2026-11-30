@@ -83,6 +83,7 @@ const AdminCategories = () => {
     fd.append('catagoryName', form.catagoryName);
     fd.append('slug', form.slug);
     if (form.description !== undefined) fd.append('description', form.description || '');
+    if (form.content !== undefined) fd.append('content', form.content || '');
     fd.append('count', (form.count === '' || form.count === null || form.count === undefined) ? '0' : String(form.count));
     if (form.image) fd.append('image', form.image);
     if (form.icon) fd.append('icon', form.icon);

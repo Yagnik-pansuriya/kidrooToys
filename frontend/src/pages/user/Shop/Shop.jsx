@@ -133,6 +133,7 @@ const Shop = () => {
 
   const activeCategoryName = activeCategory?.catagoryName || activeCategory?.name || '';
   const activeCategoryDescription = activeCategory?.description || '';
+  const activeCategoryContent = activeCategory?.content || '';
 
   // Active skill name for filter tag
   const activeSkillName = useMemo(() => {
@@ -183,7 +184,7 @@ const Shop = () => {
     ? `${titleCase(activeCategoryName)} for Kids - Buy Online in India | Kidroo Toys`
     : 'Shop All Kids Toys Online - Rattles, Puzzles, Board Games | Kidroo Toys';
   const shopSeoDescription = activeCategoryName
-    ? activeCategoryDescription || `Shop the best ${activeCategoryName.toLowerCase()} toys for kids at Kidroo. Safe, educational, and fun! Browse our curated ${activeCategoryName.toLowerCase()} collection with free shipping on orders over ₹500.`
+    ? (activeCategoryDescription.length > 160 ? `${activeCategoryDescription.slice(0, 157).replace(/\s+\S*$/, '')}…` : activeCategoryDescription) || `Shop the best ${activeCategoryName.toLowerCase()} toys for kids at Kidroo. Safe, educational, and fun! Browse our curated ${activeCategoryName.toLowerCase()} collection with free shipping on orders over ₹500.`
     : 'Browse all Kidroo toys: baby rattle sets, ramp racer car tracks, STEM puzzle mazes, hover balls and family board games. Safe, BIS approved toys delivered across India.';
 
   const shopCanonicalUrl = activeCategory
@@ -560,6 +561,11 @@ const Shop = () => {
                   onPageChange={(p) => setPage(p)}
                   className="shop-page__pagination"
                 />
+
+                {/* Category page copy (admin-written HTML); first page only so it isn't repeated */}
+                {activeCategoryContent && currentPage === 1 && (
+                  <section className="shop-page__category-content" dangerouslySetInnerHTML={{ __html: activeCategoryContent }} />
+                )}
               </>
             )}
           </div>

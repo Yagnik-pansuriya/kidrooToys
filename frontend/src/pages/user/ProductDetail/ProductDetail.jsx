@@ -496,7 +496,8 @@ const ProductDetail = () => {
           </div>
 
 
-          <div className="pdp__desc" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
+          {/* Opening paragraph only — the full description lives in the Description tab */}
+          <div className="pdp__desc" dangerouslySetInnerHTML={{ __html: descriptionHtml.match(/<p[\s>][\s\S]*?<\/p>/i)?.[0] || descriptionHtml }} />
 
           {/* Categories */}
           {productCategories.length > 0 && (

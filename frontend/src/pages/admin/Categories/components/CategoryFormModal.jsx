@@ -6,6 +6,7 @@ const emptyForm = {
   catagoryName: '',
   slug: '',
   description: '',
+  content: '',
   count: 0,
   image: null,
   icon: null,
@@ -23,6 +24,7 @@ const CategoryFormModal = ({ isOpen, onClose, onSubmit, editingCategory, isSubmi
           catagoryName: editingCategory.catagoryName || '',
           slug: editingCategory.slug || '',
           description: editingCategory.description || '',
+          content: editingCategory.content || '',
           count: editingCategory.count ?? 0,
           image: null,
           icon: null,
@@ -116,6 +118,19 @@ const CategoryFormModal = ({ isOpen, onClose, onSubmit, editingCategory, isSubmi
                 placeholder="Brief description of this category for SEO and display..."
                 rows={3}
               />
+            </div>
+            {/* Page content (Optional) */}
+            <div className="admin-field admin-field--full">
+              <label>Page content <span className="category-form__optional">(Optional)</span></label>
+              <textarea
+                value={form.content}
+                onChange={(e) => setForm((p) => ({ ...p, content: e.target.value }))}
+                placeholder="<h2>Buying guide</h2><p>Longer text shown below the products on the category page…</p>"
+                rows={6}
+              />
+              <p className="admin-field__hint">
+                HTML allowed (h2, h3, p, ul, li). Keep the description above to 1–2 sentences — it shows on the homepage cards.
+              </p>
             </div>
 
             {/* Cover Image */}
